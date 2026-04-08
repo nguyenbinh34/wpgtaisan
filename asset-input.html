@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Input Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body { padding: 20px; }
+        .dashboard-header { margin-bottom: 20px; }
+        table { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-header">
+            <h1>Business Asset Tracking Dashboard</h1>
+            <p>Enter asset changes in the form below:</p>
+        </div>
+        <form id="asset-form">
+            <div class="form-group">
+                <label for="assetName">Asset Name:</label>
+                <input type="text" class="form-control" id="assetName" required>
+            </div>
+            <div class="form-group">
+                <label for="assetValue">Asset Value:</label>
+                <input type="number" class="form-control" id="assetValue" required>
+            </div>
+            <div class="form-group">
+                <label for="assetDate">Date of Change:</label>
+                <input type="date" class="form-control" id="assetDate" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+
+        <h2>Asset Changes History</h2>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Asset Name</th>
+                    <th>Asset Value</th>
+                    <th>Date of Change</th>
+                </tr>
+            </thead>
+            <tbody id="asset-table-body">
+                <!-- Data rows will be populated here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const assetForm = document.getElementById('asset-form');
+        const assetTableBody = document.getElementById('asset-table-body');
+        let assetChanges = [];
+
+        assetForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const assetName = document.getElementById('assetName').value;
+            const assetValue = document.getElementById('assetValue').value;
+            const assetDate = document.getElementById('assetDate').value;
+            assetChanges.push({name: assetName, value: assetValue, date: assetDate});
+            populateTable();
+            assetForm.reset();
+        });
+
+        function populateTable() {
+            assetTableBody.innerHTML = '';
+            assetChanges.forEach((change, index) => {
+                const row = `<tr>
+                    <td>${index + 1}</td>
+                    <td>${change.name}</td>
+                    <td>${change.value}</td>
+                    <td>${change.date}</td>
+                </tr>`;
+                assetTableBody.innerHTML += row;
+            });
+        }
+    </script>
+</body>
+</html>
